@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import ContactPopover from "./components/ContactPopover";
 import HeroName from "./components/HeroName";
 import HoverPreview from "./components/HoverPreview";
 import PageDoodles from "./components/PageDoodles";
@@ -481,13 +482,7 @@ export default function Home() {
             <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
             <a href="#thoughts">My Thoughts</a>
-            <span className="contact-nav-item">
-              <Link href="/contact">Contact</Link>
-              <span className="contact-reply-note">
-                (i actually reply)
-                <NoteArrow direction="contact" />
-              </span>
-            </span>
+            <ContactPopover />
           </nav>
         </div>
       </section>
