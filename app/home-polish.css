@@ -468,13 +468,13 @@
 
 /* =========================================================
    MY THOUGHTS PREVIEW
-   Uses the same 720px container as Experience.
+   Gives the single call-to-action room to balance the wider sections above.
    ========================================================= */
 
 .thoughts-preview {
   display: flex;
   width: 100%;
-  max-width: 720px;
+  max-width: 800px;
   flex-direction: column;
   align-items: center;
 
@@ -738,7 +738,7 @@
 
   .thoughts-preview {
     width: 100%;
-    max-width: 720px;
+    max-width: 800px;
   }
 
   .thoughts-preview-card {
