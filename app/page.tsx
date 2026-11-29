@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import ContactPopover from "./components/ContactPopover";
 import HeroName from "./components/HeroName";
@@ -581,30 +582,45 @@ export default function Home() {
             <div className="experience-list">
               {EXPERIENCE.map((job) => (
                 <article
-                  className="experience-card"
+                  className={`experience-card${job.media ? " has-media" : ""}`}
                   key={`${job.role}-${job.org}`}
                 >
                   <span className="experience-icon" aria-hidden="true">
                     <ExperienceIcon kind={job.icon} />
                   </span>
 
-                  <div className="experience-head">
-                    <div>
-                      <p className="experience-role">{job.role}</p>
-                      <p className="experience-org">{job.org}</p>
+                  <div className="experience-copy">
+                    <div className="experience-head">
+                      <div>
+                        <p className="experience-role">{job.role}</p>
+                        <p className="experience-org">{job.org}</p>
+                      </div>
+
+                      {job.date && (
+                        <span className="experience-date">{job.date}</span>
+                      )}
                     </div>
 
-                    {job.date && (
-                      <span className="experience-date">{job.date}</span>
+                    {job.bullets.length > 0 && (
+                      <ul className="experience-bullets">
+                        {job.bullets.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
                     )}
                   </div>
 
-                  {job.bullets.length > 0 && (
-                    <ul className="experience-bullets">
-                      {job.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
+                  {job.media && (
+                    <div className="experience-media">
+                      <Image
+                        src={job.media.src}
+                        alt={job.media.alt}
+                        width={960}
+                        height={540}
+                        unoptimized
+                        sizes="(max-width: 700px) calc(100vw - 100px), 280px"
+                      />
+                    </div>
                   )}
                 </article>
               ))}

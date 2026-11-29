@@ -239,6 +239,10 @@
 
 .experience-card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
 
   width: 100%;
   padding: 21px 23px;
@@ -257,6 +261,30 @@
 
   opacity: 0;
   transform: translateY(12px);
+}
+
+.experience-card.has-media {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 260px);
+}
+
+.experience-copy {
+  min-width: 0;
+}
+
+.experience-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.experience-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .experience-icon {
@@ -635,6 +663,15 @@
 
   .experience-list::before {
     left: 8px;
+  }
+
+  .experience-card.has-media {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .experience-media {
+    max-width: 420px;
   }
 
   .experience-icon {

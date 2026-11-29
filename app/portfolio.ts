@@ -63,6 +63,7 @@ type ExperienceEntry = {
   date?: string;
   icon: "bank" | "circuit" | "university";
   bullets: string[];
+  media?: { src: string; alt: string };
 };
 
 export const EXPERIENCE: ExperienceEntry[] = [
@@ -71,6 +72,10 @@ export const EXPERIENCE: ExperienceEntry[] = [
     org: "CIBC",
     icon: "bank",
     bullets: [],
+    media: {
+      src: "/experience/cibc.gif",
+      alt: "Animated CIBC logo",
+    },
   },
   {
     role: "New Member, Electrical Team",
