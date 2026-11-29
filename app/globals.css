@@ -1081,7 +1081,7 @@ footer {
   transform: translateX(100%);
 }
 
-.hero-nav .work-switch a {
+.hero-nav .work-switch button {
   position: relative;
   z-index: 1;
   display: flex;
@@ -1095,17 +1095,18 @@ footer {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
+  background: transparent;
+  cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.hero-nav .work-switch a[aria-current="location"] {
+.hero-nav .work-switch button[aria-selected="true"] {
   color: var(--text);
   font-weight: 650;
 }
 
-.hero-nav .work-switch a:hover {
+.hero-nav .work-switch button:hover {
   color: var(--text);
-  border: 0;
 }
 
 /* =========================================================

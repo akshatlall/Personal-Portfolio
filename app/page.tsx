@@ -252,28 +252,6 @@ export default function Home() {
   }, [darkMode]);
 
   useEffect(() => {
-    const sections = ["projects", "experience"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visibleSections[0]) {
-          setActiveSection(
-            visibleSections[0].target.id as "projects" | "experience"
-          );
-        }
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.1, 0.5] }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -504,24 +482,32 @@ export default function Home() {
           </div>
 
           <nav className="hero-nav" aria-label="Work sections">
-            <div className={`work-switch work-switch-${activeSection}`}>
+            <div
+              className={`work-switch work-switch-${activeSection}`}
+              role="tablist"
+              aria-label="Choose work section"
+            >
               <span className="work-switch-thumb" aria-hidden="true" />
-              <a
-                href="#projects"
-                aria-current={
-                  activeSection === "projects" ? "location" : undefined
-                }
+              <button
+                type="button"
+                id="work-tab-projects"
+                role="tab"
+                aria-selected={activeSection === "projects"}
+                aria-controls="work-content"
+                onClick={() => setActiveSection("projects")}
               >
                 My Work
-              </a>
-              <a
-                href="#experience"
-                aria-current={
-                  activeSection === "experience" ? "location" : undefined
-                }
+              </button>
+              <button
+                type="button"
+                id="work-tab-experience"
+                role="tab"
+                aria-selected={activeSection === "experience"}
+                aria-controls="work-content"
+                onClick={() => setActiveSection("experience")}
               >
                 Experience
-              </a>
+              </button>
             </div>
             <a href="#thoughts">My Thoughts</a>
             <ContactPopover />
@@ -538,73 +524,83 @@ export default function Home() {
           my work
           <NoteArrow direction="projects" />
         </p>
-        <h2 className="section-title">Projects</h2>
+        <h2 className="section-title" id="work-heading">
+          {activeSection === "projects" ? "Projects" : "Experience"}
+        </h2>
 
-        <div className="project-grid">
-          {PROJECTS.map((project) => (
-            <article className="project" key={project.title}>
-              <div className="project-image-wrapper">
-                <ProjectArtwork type={project.artwork} />
-              </div>
+        <div
+          id="work-content"
+          role="tabpanel"
+          aria-labelledby={`work-tab-${activeSection}`}
+          className="work-content"
+          key={activeSection}
+        >
+          {activeSection === "projects" ? (
+            <>
+              <div className="project-grid">
+                {PROJECTS.map((project) => (
+                  <article className="project" key={project.title}>
+                    <div className="project-image-wrapper">
+                      <ProjectArtwork type={project.artwork} />
+                    </div>
 
-              <div className="project-meta">
-                <span>{project.title}</span>
-                <span className="date">{project.date}</span>
-              </div>
+                    <div className="project-meta">
+                      <span>{project.title}</span>
+                      <span className="date">{project.date}</span>
+                    </div>
 
-              <p className="project-description">{project.description}</p>
+                    <p className="project-description">
+                      {project.description}
+                    </p>
 
-              <div className="project-tags">
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
+                    <div className="project-tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                  </article>
                 ))}
               </div>
-            </article>
-          ))}
+
+              <p className="projects-aside">
+                pretty cool, right?
+                <NoteArrow direction="aside" />
+              </p>
+            </>
+          ) : (
+            <div className="experience-list">
+              {EXPERIENCE.map((job) => (
+                <article
+                  className="experience-card"
+                  key={`${job.role}-${job.org}`}
+                >
+                  <span className="experience-icon" aria-hidden="true">
+                    <ExperienceIcon kind={job.icon} />
+                  </span>
+
+                  <div className="experience-head">
+                    <div>
+                      <p className="experience-role">{job.role}</p>
+                      <p className="experience-org">{job.org}</p>
+                    </div>
+
+                    {job.date && (
+                      <span className="experience-date">{job.date}</span>
+                    )}
+                  </div>
+
+                  {job.bullets.length > 0 && (
+                    <ul className="experience-bullets">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
-
-        <p className="projects-aside">
-          pretty cool, right?
-          <NoteArrow direction="aside" />
-        </p>
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="container lower-section reveal">
-        <h2 className="section-title">Experience</h2>
-
-        <div className="experience-list">
-          {EXPERIENCE.map((job) => (
-            <article
-              className="experience-card"
-              key={`${job.role}-${job.org}`}
-            >
-              <span className="experience-icon" aria-hidden="true">
-                <ExperienceIcon kind={job.icon} />
-              </span>
-
-              <div className="experience-head">
-                <div>
-                  <p className="experience-role">{job.role}</p>
-                  <p className="experience-org">{job.org}</p>
-                </div>
-
-                {job.date && (
-                  <span className="experience-date">{job.date}</span>
-                )}
-              </div>
-
-              {job.bullets.length > 0 && (
-                <ul className="experience-bullets">
-                  {job.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
-        </div>
-
       </section>
 
       {/* My Thoughts */}
