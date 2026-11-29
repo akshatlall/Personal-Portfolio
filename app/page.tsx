@@ -481,7 +481,19 @@ export default function Home() {
             ))}
           </div>
 
-          <nav className="hero-nav" aria-label="Work sections">
+          <nav className="hero-nav" aria-label="Page sections">
+            <a
+              href="#projects"
+              onClick={() => setActiveSection("projects")}
+            >
+              Projects
+            </a>
+            <a
+              href="#projects"
+              onClick={() => setActiveSection("experience")}
+            >
+              Experience
+            </a>
             <a href="#thoughts">My Thoughts</a>
             <ContactPopover />
           </nav>
