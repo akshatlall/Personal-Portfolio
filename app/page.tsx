@@ -492,15 +492,12 @@ export default function Home() {
       <section
         id="projects"
         className="container-wide projects-section reveal"
+        aria-label={activeSection === "projects" ? "Projects" : "Experience"}
       >
         <p className="section-annotation">
           my work
           <NoteArrow direction="projects" />
         </p>
-        <h2 className="section-title" id="work-heading">
-          {activeSection === "projects" ? "Projects" : "Experience"}
-        </h2>
-
         <div
           className={`work-switch work-switch-${activeSection}`}
           role="tablist"
@@ -515,7 +512,7 @@ export default function Home() {
             aria-controls="work-content"
             onClick={() => setActiveSection("projects")}
           >
-            My Work
+            Projects
           </button>
           <button
             type="button"
