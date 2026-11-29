@@ -901,7 +901,7 @@ footer {
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: transparent;
+  background: #fff;
   overflow: hidden;
 }
 
@@ -913,6 +913,7 @@ footer {
   border: 1px solid var(--line);
   border-radius: 8px;
   object-fit: cover;
+  clip-path: inset(0 0 6px 0);
 }
 
 .hover-preview-above {
