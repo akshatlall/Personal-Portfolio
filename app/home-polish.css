@@ -61,7 +61,12 @@
    ========================================================= */
 
 .projects-section {
-  padding: calc(var(--home-section-gap) - 55px) 24px 0;
+  padding: calc(var(--home-section-gap) - 30px) 24px 0;
+}
+
+.section-annotation-label {
+  position: relative;
+  top: -25px;
 }
 
 .lower-section {
@@ -717,7 +722,7 @@
   }
 
   .projects-section {
-    padding: calc(var(--home-section-gap) - 55px) 20px 0;
+    padding: calc(var(--home-section-gap) - 30px) 20px 0;
   }
 
   .lower-section {

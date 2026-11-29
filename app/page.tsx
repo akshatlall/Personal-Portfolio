@@ -508,7 +508,7 @@ export default function Home() {
         aria-label={activeSection === "projects" ? "Projects" : "Experience"}
       >
         <p className="section-annotation">
-          my work
+          <span className="section-annotation-label">my work</span>
           <NoteArrow direction="projects" />
         </p>
         <div
