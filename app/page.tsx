@@ -482,33 +482,6 @@ export default function Home() {
           </div>
 
           <nav className="hero-nav" aria-label="Work sections">
-            <div
-              className={`work-switch work-switch-${activeSection}`}
-              role="tablist"
-              aria-label="Choose work section"
-            >
-              <span className="work-switch-thumb" aria-hidden="true" />
-              <button
-                type="button"
-                id="work-tab-projects"
-                role="tab"
-                aria-selected={activeSection === "projects"}
-                aria-controls="work-content"
-                onClick={() => setActiveSection("projects")}
-              >
-                My Work
-              </button>
-              <button
-                type="button"
-                id="work-tab-experience"
-                role="tab"
-                aria-selected={activeSection === "experience"}
-                aria-controls="work-content"
-                onClick={() => setActiveSection("experience")}
-              >
-                Experience
-              </button>
-            </div>
             <a href="#thoughts">My Thoughts</a>
             <ContactPopover />
           </nav>
@@ -527,6 +500,34 @@ export default function Home() {
         <h2 className="section-title" id="work-heading">
           {activeSection === "projects" ? "Projects" : "Experience"}
         </h2>
+
+        <div
+          className={`work-switch work-switch-${activeSection}`}
+          role="tablist"
+          aria-label="Choose work section"
+        >
+          <span className="work-switch-thumb" aria-hidden="true" />
+          <button
+            type="button"
+            id="work-tab-projects"
+            role="tab"
+            aria-selected={activeSection === "projects"}
+            aria-controls="work-content"
+            onClick={() => setActiveSection("projects")}
+          >
+            My Work
+          </button>
+          <button
+            type="button"
+            id="work-tab-experience"
+            role="tab"
+            aria-selected={activeSection === "experience"}
+            aria-controls="work-content"
+            onClick={() => setActiveSection("experience")}
+          >
+            Experience
+          </button>
+        </div>
 
         <div
           id="work-content"

@@ -1063,6 +1063,7 @@ footer {
   border-radius: 999px;
   background: var(--panel);
   isolation: isolate;
+  margin: 0 auto 32px;
 }
 
 .work-switch-thumb {
@@ -1081,7 +1082,7 @@ footer {
   transform: translateX(100%);
 }
 
-.hero-nav .work-switch button {
+.work-switch button {
   position: relative;
   z-index: 1;
   display: flex;
@@ -1100,12 +1101,12 @@ footer {
   transition: color 0.2s ease;
 }
 
-.hero-nav .work-switch button[aria-selected="true"] {
+.work-switch button[aria-selected="true"] {
   color: var(--text);
   font-weight: 650;
 }
 
-.hero-nav .work-switch button:hover {
+.work-switch button:hover {
   color: var(--text);
 }
 
