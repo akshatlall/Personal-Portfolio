@@ -219,6 +219,9 @@ async function writeEmailToClipboard() {
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
+  const [activeSection, setActiveSection] = useState<
+    "projects" | "experience"
+  >("projects");
 
   // The top and footer copied states are intentionally separate.
   const [topEmailCopied, setTopEmailCopied] = useState(false);
@@ -247,6 +250,28 @@ export default function Home() {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    const sections = ["projects", "experience"]
+      .map((id) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visibleSections[0]) {
+          setActiveSection(
+            visibleSections[0].target.id as "projects" | "experience"
+          );
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.1, 0.5] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -478,9 +503,26 @@ export default function Home() {
             ))}
           </div>
 
-          <nav className="hero-nav" aria-label="Page sections">
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
+          <nav className="hero-nav" aria-label="Work sections">
+            <div className={`work-switch work-switch-${activeSection}`}>
+              <span className="work-switch-thumb" aria-hidden="true" />
+              <a
+                href="#projects"
+                aria-current={
+                  activeSection === "projects" ? "location" : undefined
+                }
+              >
+                My Work
+              </a>
+              <a
+                href="#experience"
+                aria-current={
+                  activeSection === "experience" ? "location" : undefined
+                }
+              >
+                Experience
+              </a>
+            </div>
             <a href="#thoughts">My Thoughts</a>
             <ContactPopover />
           </nav>
