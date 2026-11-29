@@ -61,7 +61,7 @@
    ========================================================= */
 
 .projects-section {
-  padding: var(--home-section-gap) 24px 0;
+  padding: calc(var(--home-section-gap) - 30px) 24px 0;
 }
 
 .lower-section {
@@ -717,7 +717,7 @@
   }
 
   .projects-section {
-    padding: var(--home-section-gap) 20px 0;
+    padding: calc(var(--home-section-gap) - 30px) 20px 0;
   }
 
   .lower-section {
